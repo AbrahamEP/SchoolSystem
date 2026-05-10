@@ -1,0 +1,13 @@
+# Maven
+target/
+
+# NetBeans
+build/
+dist/
+nbproject/private/
+
+# OS
+.DS_Store
+
+# Logs
+*.log
