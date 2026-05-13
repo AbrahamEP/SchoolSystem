@@ -11,31 +11,41 @@ import com.mycompany.schoolsystem.model.Student;
  * @author abrahamescamillapinelo
  */
 public class StudentService {
+
     public void validateStudent(Student student) {
-        String name = student.name;
-            if(name.isEmpty()) {
-                throw new IllegalArgumentException("Name is required");
-            }
-            
-            String major = majorTextField.getText();
-            if(major.isEmpty()) {
-                throw new IllegalArgumentException("Major is required");
-            }
-            
-            String email = emailTextField.getText();
-            if(email.isEmpty()) {
-                throw new IllegalArgumentException("Email is required");
-            }
-            
-            String ageString = ageTextField.getText();
-            if(ageString.isEmpty()) {
-                throw new IllegalArgumentException("Age is required");
-            }
-            
-            Integer age = Integer.parseInt(ageString);
+
+        if(student.getName().isEmpty()) {
+            throw new IllegalArgumentException("Name is required");
+        }
+
+        if(student.getAge() < 0) {
+            throw new IllegalArgumentException("Invalid age");
+        }
+
+        if(!student.getEmail().contains("@")) {
+            throw new IllegalArgumentException("Invalid email");
+        }
+        
+        if(student.getCareer().isEmpty()) {
+            throw new IllegalArgumentException("Career is required");
+        }
     }
-    
+
     public String generatePreview(Student student) {
-        return "";
+
+        return """
+               Student Preview
+               --------------------------
+               Name: %s
+               Age: %d
+               Email: %s
+               Career: %s
+               """
+               .formatted(
+                       student.getName(),
+                       student.getAge(),
+                       student.getEmail(),
+                       student.getCareer()
+               );
     }
 }

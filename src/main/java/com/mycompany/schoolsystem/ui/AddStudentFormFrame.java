@@ -4,6 +4,8 @@
  */
 package com.mycompany.schoolsystem.ui;
 
+import com.mycompany.schoolsystem.model.Student;
+import com.mycompany.schoolsystem.service.StudentService;
 import javax.swing.JOptionPane;
 
 /**
@@ -13,6 +15,7 @@ import javax.swing.JOptionPane;
 public class AddStudentFormFrame extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AddStudentFormFrame.class.getName());
+    private StudentService studentService;
 
     /**
      * Creates new form AddStudentFormFrame
@@ -170,42 +173,35 @@ public class AddStudentFormFrame extends javax.swing.JFrame {
 
         try {
             String name = nameTextField.getText();
-            if(name.isEmpty()) {
-                throw new IllegalArgumentException("Name is required");
-            }
-            
-            String major = majorTextField.getText();
-            if(major.isEmpty()) {
-                throw new IllegalArgumentException("Major is required");
-            }
-            
+            int age = Integer.parseInt(ageTextField.getText());
             String email = emailTextField.getText();
-            if(email.isEmpty()) {
-                throw new IllegalArgumentException("Email is required");
-            }
+            String career = majorTextField.getText();
+            Student student = new Student(
+                    name,
+                    age,
+                    email,
+                    career
+            );
             
-            String ageString = ageTextField.getText();
-            if(ageString.isEmpty()) {
-                throw new IllegalArgumentException("Age is required");
-            }
-            
-            Integer age = Integer.parseInt(ageString);
+            studentService = new StudentService();
+            studentService.validateStudent(student);
+            String preview =
 
-            String studentPreview
-                    = "Student Preview\n"
-                    + "---------------------\n"
-                    + "Name: " + name + "\n"
-                    + "Age: " + age + "\n"
-                    + "Email: " + email + "\n"
-                    + "Career: " + major + "\n";
-            studentTextArea.setText(studentPreview);
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(null, "Age must be numeric");
+                    studentService.generatePreview(student);
+
+            studentTextArea.setText(preview);
+
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    "Age must be numeric"
+            );
         } catch (IllegalArgumentException ex) {
-            JOptionPane.showMessageDialog(null, ex.getMessage());
+            JOptionPane.showMessageDialog(
+                    null,
+                    ex.getMessage()
+            );
         }
-
-
     }//GEN-LAST:event_registerButtonActionPerformed
 
     /**
