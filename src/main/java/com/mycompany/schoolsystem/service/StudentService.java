@@ -5,13 +5,20 @@
 package com.mycompany.schoolsystem.service;
 
 import com.mycompany.schoolsystem.model.Student;
+import java.util.ArrayList;
 
 /**
  *
  * @author abrahamescamillapinelo
  */
 public class StudentService {
-
+    
+    private ArrayList<Student> students;
+    
+    public StudentService() {
+        students = new ArrayList<>();
+    }
+    
     public void validateStudent(Student student) {
 
         if(student.getName().isEmpty()) {
@@ -47,5 +54,14 @@ public class StudentService {
                        student.getEmail(),
                        student.getCareer()
                );
+    }
+    
+    public void addStudent(Student student) {
+        validateStudent(student);
+        students.add(student);
+    }
+    
+    public ArrayList<Student> getAllStudents() {
+        return students;
     }
 }
