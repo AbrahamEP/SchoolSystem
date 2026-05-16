@@ -46,11 +46,16 @@ public class AddStudentFormFrame extends javax.swing.JFrame {
         ageTextField = new javax.swing.JTextField();
         emailTextField = new javax.swing.JTextField();
         registerButton = new javax.swing.JButton();
+        searchStudentTextField = new javax.swing.JTextField();
+        searchStudentButton = new javax.swing.JButton();
         studentPanel = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         studentTextArea = new javax.swing.JTextArea();
         addStudentButton = new javax.swing.JButton();
         showStudentsButton = new javax.swing.JButton();
+        deleteStudentButton = new javax.swing.JButton();
+        clearFormButton = new javax.swing.JButton();
+        totalStudentsLabel = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -64,16 +69,11 @@ public class AddStudentFormFrame extends javax.swing.JFrame {
 
         emailLabel.setText("Email:");
 
-        nameTextField.setText("jTextField1");
-
-        majorTextField.setText("jTextField1");
-
-        ageTextField.setText("jTextField1");
-
-        emailTextField.setText("jTextField1");
-
         registerButton.setText("Register");
         registerButton.addActionListener(this::registerButtonActionPerformed);
+
+        searchStudentButton.setText("Search");
+        searchStudentButton.addActionListener(this::searchStudentButtonActionPerformed);
 
         javax.swing.GroupLayout studentFormPanelLayout = new javax.swing.GroupLayout(studentFormPanel);
         studentFormPanel.setLayout(studentFormPanelLayout);
@@ -82,7 +82,7 @@ public class AddStudentFormFrame extends javax.swing.JFrame {
             .addGroup(studentFormPanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(studentFormPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(titleLabel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 511, Short.MAX_VALUE)
+                    .addComponent(titleLabel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 620, Short.MAX_VALUE)
                     .addGroup(studentFormPanelLayout.createSequentialGroup()
                         .addComponent(emailLabel)
                         .addGap(8, 8, 8)
@@ -100,7 +100,11 @@ public class AddStudentFormFrame extends javax.swing.JFrame {
                             .addComponent(ageTextField, javax.swing.GroupLayout.Alignment.TRAILING)))
                     .addGroup(studentFormPanelLayout.createSequentialGroup()
                         .addComponent(registerButton)
-                        .addGap(0, 0, Short.MAX_VALUE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(searchStudentTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(38, 38, 38)
+                        .addComponent(searchStudentButton)
+                        .addGap(22, 22, 22)))
                 .addContainerGap())
         );
         studentFormPanelLayout.setVerticalGroup(
@@ -125,7 +129,10 @@ public class AddStudentFormFrame extends javax.swing.JFrame {
                     .addComponent(emailLabel)
                     .addComponent(emailTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(registerButton)
+                .addGroup(studentFormPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(registerButton)
+                    .addComponent(searchStudentTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(searchStudentButton))
                 .addContainerGap(19, Short.MAX_VALUE))
         );
 
@@ -137,7 +144,7 @@ public class AddStudentFormFrame extends javax.swing.JFrame {
         studentPanel.setLayout(studentPanelLayout);
         studentPanelLayout.setHorizontalGroup(
             studentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 517, Short.MAX_VALUE)
+            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 626, Short.MAX_VALUE)
         );
         studentPanelLayout.setVerticalGroup(
             studentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -149,6 +156,14 @@ public class AddStudentFormFrame extends javax.swing.JFrame {
 
         showStudentsButton.setText("Show students");
         showStudentsButton.addActionListener(this::showStudentsButtonActionPerformed);
+
+        deleteStudentButton.setText("Delete Student");
+        deleteStudentButton.addActionListener(this::deleteStudentButtonActionPerformed);
+
+        clearFormButton.setText("Reset Form");
+        clearFormButton.addActionListener(this::clearFormButtonActionPerformed);
+
+        totalStudentsLabel.setText("Total students: 0");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -165,9 +180,18 @@ public class AddStudentFormFrame extends javax.swing.JFrame {
                             .addComponent(studentFormPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addContainerGap())
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(addStudentButton)
-                        .addGap(27, 27, 27)
-                        .addComponent(showStudentsButton)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(6, 6, 6)
+                                .addComponent(totalStudentsLabel))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(addStudentButton)
+                                .addGap(27, 27, 27)
+                                .addComponent(showStudentsButton)
+                                .addGap(37, 37, 37)
+                                .addComponent(deleteStudentButton)
+                                .addGap(29, 29, 29)
+                                .addComponent(clearFormButton)))
                         .addGap(0, 0, Short.MAX_VALUE))))
         );
         layout.setVerticalGroup(
@@ -178,8 +202,12 @@ public class AddStudentFormFrame extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(addStudentButton)
-                    .addComponent(showStudentsButton))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 39, Short.MAX_VALUE)
+                    .addComponent(showStudentsButton)
+                    .addComponent(deleteStudentButton)
+                    .addComponent(clearFormButton))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 66, Short.MAX_VALUE)
+                .addComponent(totalStudentsLabel)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(studentPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
@@ -202,12 +230,11 @@ public class AddStudentFormFrame extends javax.swing.JFrame {
                     email,
                     career
             );
-            
+
             //studentService = new StudentService();
             studentService.validateStudent(student);
-            String preview =
-
-                    studentService.generatePreview(student);
+            String preview
+                    = studentService.generatePreview(student);
 
             studentTextArea.setText(preview);
 
@@ -232,20 +259,21 @@ public class AddStudentFormFrame extends javax.swing.JFrame {
     private void showStudentsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_showStudentsButtonActionPerformed
         // TODO add your handling code here:
         ArrayList<Student> students = studentService.getAllStudents();
-        if(students.isEmpty()) {
+        if (students.isEmpty()) {
             studentTextArea.setText("No Students");
+            return;
         }
-        
+
         StringBuilder builder = new StringBuilder();
-        
+
         builder.append("""
                        REGISTERED STUDENTS
                        ------------------------
                        """);
-        
-        for(int i = 0; i <  students.size(); i++) {
+
+        for (int i = 0; i < students.size(); i++) {
             Student currentStudent = students.get(i);
-            
+
             builder.append(i + 1)
                     .append(". ")
                     .append(currentStudent.getName())
@@ -253,8 +281,23 @@ public class AddStudentFormFrame extends javax.swing.JFrame {
                     .append(currentStudent.getEmail())
                     .append("\n");
         }
-        
+
+        studentTextArea.setText(builder.toString());
     }//GEN-LAST:event_showStudentsButtonActionPerformed
+
+    private void deleteStudentButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteStudentButtonActionPerformed
+        // TODO add your handling code here:
+        deleteStudent();
+    }//GEN-LAST:event_deleteStudentButtonActionPerformed
+
+    private void clearFormButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearFormButtonActionPerformed
+        // TODO add your handling code here:
+        cleanForm();
+    }//GEN-LAST:event_clearFormButtonActionPerformed
+
+    private void searchStudentButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchStudentButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_searchStudentButtonActionPerformed
 
     /**
      * @param args the command line arguments
@@ -280,20 +323,23 @@ public class AddStudentFormFrame extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new AddStudentFormFrame().setVisible(true));
     }
-    
+
     private void addStudent() {
         try {
             String name = nameTextField.getText();
             Integer age = Integer.parseInt(ageTextField.getText());
             String email = emailTextField.getText();
             String career = majorTextField.getText();
-            
+
             Student student = new Student(name, age, email, career);
-            
+
             studentService.addStudent(student);
-            
+
             cleanForm();
-            
+
+            int studentSize = studentService.getAllStudents().size();
+            totalStudentsLabel.setText("Total students: " + studentSize);
+
             String preview = studentService.generatePreview(student);
             studentTextArea.setText(preview);
         } catch (NumberFormatException e) {
@@ -302,19 +348,37 @@ public class AddStudentFormFrame extends javax.swing.JFrame {
             JOptionPane.showConfirmDialog(null, ex.getMessage());
         }
     }
-    
+
+    private void deleteStudent() {
+        String name = JOptionPane.showInputDialog(this, "Enter Student Name");
+        boolean removed = studentService.removeStudent(name);
+        ArrayList<Student> students = studentService.getAllStudents();
+        if (removed) {
+            String studentList = studentService.generateStudentList();
+
+            studentTextArea.setText(studentList);
+            int studentSize = studentService.getAllStudents().size();
+            totalStudentsLabel.setText("Total students: " + studentSize);
+            JOptionPane.showMessageDialog(this, "Deleted successfully");
+        } else {
+            JOptionPane.showMessageDialog(this, "Student Not found");
+        }
+    }
+
     private void cleanForm() {
         //Limpiar los campos de texto
-            nameTextField.setText("");
-            ageTextField.setText("");
-            emailTextField.setText("");
-            majorTextField.setText("");
+        nameTextField.setText("");
+        ageTextField.setText("");
+        emailTextField.setText("");
+        majorTextField.setText("");
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton addStudentButton;
     private javax.swing.JLabel ageLabel;
     private javax.swing.JTextField ageTextField;
+    private javax.swing.JButton clearFormButton;
+    private javax.swing.JButton deleteStudentButton;
     private javax.swing.JLabel emailLabel;
     private javax.swing.JTextField emailTextField;
     private javax.swing.JScrollPane jScrollPane1;
@@ -323,10 +387,13 @@ public class AddStudentFormFrame extends javax.swing.JFrame {
     private javax.swing.JLabel nameLabel;
     private javax.swing.JTextField nameTextField;
     private javax.swing.JButton registerButton;
+    private javax.swing.JButton searchStudentButton;
+    private javax.swing.JTextField searchStudentTextField;
     private javax.swing.JButton showStudentsButton;
     private javax.swing.JPanel studentFormPanel;
     private javax.swing.JPanel studentPanel;
     private javax.swing.JTextArea studentTextArea;
     private javax.swing.JLabel titleLabel;
+    private javax.swing.JLabel totalStudentsLabel;
     // End of variables declaration//GEN-END:variables
 }
